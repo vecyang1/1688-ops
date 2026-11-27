@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-11-13",
+  "updated_at": "2026-11-28",
   "sources": {
     "onebound_1688": "https://api.onebound.cn/1688/?test",
     "onebound_taobao": "https://api.onebound.cn/taobao/?test",
@@ -201,7 +201,8 @@
       "/en/api/taobao-and-tmall/product-search-v1": { "local": "taobao market" },
       "/en/api/taobao-and-tmall/product-search-v2": { "local": "taobao market" },
       "/en/api/taobao-and-tmall/product-details-v7": { "local": "taobao detail" },
-      "/en/api/taobao-and-tmall/product-sales-v1": { "local": "taobao detail" }
+      "/en/api/taobao-and-tmall/product-details-v11": { "local": "taobao detail", "note": "Covers all Taobao items (display price, SKU, stock, images, videos)" },
+      "/en/api/taobao-and-tmall/product-sales-v1": { "local": "taobao detail", "note": "Monthly sales (data.biz30day); taobao detail extracts monthly sales text when logged in" }
     }
   }
 }
