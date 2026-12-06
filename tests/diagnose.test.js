@@ -61,6 +61,39 @@ describe('1688 Diagnostics & Observability Test Suite', () => {
     assert.equal(status.adapters.total, EXPECTED_ADAPTERS.length);
     assert.equal(status.adapters.synced, EXPECTED_ADAPTERS.length);
     assert.equal(status.adapters.outOfSyncCount, 0);
+    assert.ok(status.taobaoAdapters);
+    if (status.taobaoAdapters.available) {
+      assert.ok(status.taobaoAdapters.total >= 16);
+      assert.equal(status.taobaoAdapters.outOfSyncCount, 0);
+    }
+  });
+
+  test('readSystemStatus surfaces Taobao adapter drift when runtime copy diverges', () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'tb-drift-test-'));
+    const prevSrc = process.env.TAOBAO_ADAPTER_SRC;
+    const prevDest = process.env.TAOBAO_ADAPTER_DEST;
+    try {
+      const tbSrc = path.join(tmpRoot, 'src');
+      const tbDest = path.join(tmpRoot, 'dest');
+      fs.mkdirSync(tbSrc, { recursive: true });
+      fs.mkdirSync(tbDest, { recursive: true });
+      fs.writeFileSync(path.join(tbSrc, 'orders.js'), '// v2\n', 'utf-8');
+      fs.writeFileSync(path.join(tbDest, 'orders.js'), '// v1\n', 'utf-8');
+      process.env.TAOBAO_ADAPTER_SRC = tbSrc;
+      process.env.TAOBAO_ADAPTER_DEST = tbDest;
+
+      const status = readSystemStatus(initDatabase(':memory:'));
+      assert.equal(status.taobaoAdapters.available, true);
+      assert.equal(status.taobaoAdapters.total, 1);
+      assert.equal(status.taobaoAdapters.outOfSyncCount, 1);
+      assert.equal(status.taobaoAdapters.details[0].inSync, false);
+    } finally {
+      if (prevSrc === undefined) delete process.env.TAOBAO_ADAPTER_SRC;
+      else process.env.TAOBAO_ADAPTER_SRC = prevSrc;
+      if (prevDest === undefined) delete process.env.TAOBAO_ADAPTER_DEST;
+      else process.env.TAOBAO_ADAPTER_DEST = prevDest;
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 
   test('testLiveParser produces comprehensive verification evidence', () => {

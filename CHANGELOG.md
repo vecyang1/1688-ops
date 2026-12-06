@@ -2,6 +2,28 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2026-12-07] - 2026-12-07
+
+### Hardened
+- `src/diagnose.js`: Extended `readSystemStatus` with `taobaoAdapters` SHA-256 drift detection (`TAOBAO_ADAPTER_SRC` / `TAOBAO_ADAPTER_DEST`, graceful `available: false` when absent) so `1688-ops diagnose --json` surfaces Taobao runtime adapter drift alongside 1688 adapters.
+- `tests/diagnose.test.js`: Added adversarial drift detection regression test for `taobaoAdapters`.
+
+## [2026-12-01] - 2026-12-01
+
+### Maintenance
+- Map JustOneAPI Taobao product-details-v11 and update monthly sales note (`45d786d`)
+- Auto-sanitize privacy files and local paths (`2238813`)
+
+## [2026-11-28] - 2026-11-28
+
+### Maintenance
+- Map JustOneAPI Taobao product-details-v11 and update monthly sales note (`b1eddf9`)
+
+## [2026-11-25] - 2026-11-25
+
+### Maintenance
+- Auto-sanitize privacy files and local paths (`fd37647`)
+
 ## [2026-11-19] - 2026-11-19
 
 ### Maintenance

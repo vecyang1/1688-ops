@@ -30,6 +30,18 @@ export function getAdapterDirs() {
   };
 }
 
+export function getTaobaoAdapterDirs() {
+  const homeDir = process.env.HOME || os.homedir();
+  return {
+    sourceAdaptersDir:
+      process.env.TAOBAO_ADAPTER_SRC ||
+      path.resolve(homeDir, 'Documents/A-coding/opencli-plugin-taobao/clis/taobao'),
+    installedAdaptersDir:
+      process.env.TAOBAO_ADAPTER_DEST ||
+      path.resolve(homeDir, '.opencli/clis/taobao'),
+  };
+}
+
 function computeFileHash(filePath) {
   if (!fs.existsSync(filePath)) return null;
   const content = fs.readFileSync(filePath);
@@ -89,6 +101,49 @@ export function readSystemStatus(db) {
 
   const outOfSyncCount = adapterCheck.filter((a) => !a.inSync).length;
 
+  // 检查 Taobao 适配器同步状态 (若本地源码与运行区均存在)
+  const {
+    sourceAdaptersDir: TAOBAO_SRC_DIR,
+    installedAdaptersDir: TAOBAO_DEST_DIR,
+  } = getTaobaoAdapterDirs();
+  const taobaoAvailable = fs.existsSync(TAOBAO_SRC_DIR) && fs.existsSync(TAOBAO_DEST_DIR);
+  let taobaoAdapters;
+  if (taobaoAvailable) {
+    const tbFiles = fs
+      .readdirSync(TAOBAO_SRC_DIR)
+      .filter((f) => f.endsWith('.js') && !f.endsWith('.test.js'));
+    const tbDetails = tbFiles.map((name) => {
+      const srcHash = computeFileHash(path.join(TAOBAO_SRC_DIR, name));
+      const destHash = computeFileHash(path.join(TAOBAO_DEST_DIR, name));
+      return {
+        adapter: name,
+        inSync: Boolean(srcHash && destHash && srcHash === destHash),
+        srcHash,
+        destHash,
+      };
+    });
+    const tbOutOfSync = tbDetails.filter((a) => !a.inSync).length;
+    taobaoAdapters = {
+      available: true,
+      sourceDir: TAOBAO_SRC_DIR,
+      installedDir: TAOBAO_DEST_DIR,
+      total: tbDetails.length,
+      synced: tbDetails.length - tbOutOfSync,
+      outOfSyncCount: tbOutOfSync,
+      details: tbDetails,
+    };
+  } else {
+    taobaoAdapters = {
+      available: false,
+      sourceDir: TAOBAO_SRC_DIR,
+      installedDir: TAOBAO_DEST_DIR,
+      total: 0,
+      synced: 0,
+      outOfSyncCount: 0,
+      details: [],
+    };
+  }
+
   // 尝试检查 opencli 状态
   let cliVersion = 'unknown';
   try {
@@ -115,6 +170,7 @@ export function readSystemStatus(db) {
       outOfSyncCount,
       details: adapterCheck,
     },
+    taobaoAdapters,
   };
 }
 
