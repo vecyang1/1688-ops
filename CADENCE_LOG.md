@@ -28,3 +28,8 @@
 - **Metrics**: {"1688_ops_tests":"75/75","taobao_tests":"9/9","parity_missing":0}
 - **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`reports/runs/2026-12-07.md`](reports/runs/2026-12-07.md), [`src/diagnose.js`](src/diagnose.js), [`tests/diagnose.test.js`](tests/diagnose.test.js), [`CHANGELOG.md`](CHANGELOG.md), [`opencli-plugin-taobao/clis/taobao/orders.js`](opencli-plugin-taobao/clis/taobao/orders.js), [`opencli-plugin-taobao/tests/orders_hydration.test.js`](opencli-plugin-taobao/tests/orders_hydration.test.js)
 
+## [2026-12-10 03:33:41] [AUTO_HEALED] - Ecommerce Wheel Parity & Auto-Absorption Sentinel (OneBound + JustOneAPI vs 1688/Taobao) (`CAD-20261113-ecommerce-wheel-parity-sentinel`)
+- **Summary**: PARITY_OK: 1688/Taobao 100% 覆盖 (0 缺口); 吸收 JustOneAPI taobao/product-details-v12 至 taobao detail (seller_id/shop_id/shop_url/prop_path) 与 parity_registry.json, 同步 16 适配器至运行态并验证双仓测试与 CI 全绿 (75/75 + 10/10)
+- **Metrics**: {"1688_onebound":"30/30(100%)","1688_justoneapi":"21/21(100%)","taobao_onebound":"49/49(100%)","taobao_justoneapi":"23/23(100%)","tests_1688_ops":"75/75","tests_taobao":"10/10","ci":"green"}
+- **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`docs/parity_registry.json`](docs/parity_registry.json), [`tests/parity.test.js`](tests/parity.test.js), [`reports/runs/2026-12-10.md`](reports/runs/2026-12-10.md), [`CHANGELOG.md`](CHANGELOG.md), [`../opencli-plugin-taobao/clis/taobao/detail.js`](../opencli-plugin-taobao/clis/taobao/detail.js), [`../opencli-plugin-taobao/tests/market_and_reviews.test.js`](../opencli-plugin-taobao/tests/market_and_reviews.test.js)
+
