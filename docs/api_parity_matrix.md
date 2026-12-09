@@ -1,6 +1,6 @@
 # 1688 & Taobao 本地轮子与 OneBound / JustOneAPI 对标矩阵
 
-- 最近巡检时间: `2026-12-06T19:32:18.579Z`
+- 最近巡检时间: `2026-12-09T19:31:17.934Z`
 - 总体状态: `PARITY_OK`
 
 ## 覆盖率汇总
@@ -10,7 +10,7 @@
 | 1688 | onebound | 36 | 30 | 6 | 0 | 100% |
 | 1688 | justoneapi | 21 | 21 | 0 | 0 | 100% |
 | taobao | onebound | 107 | 49 | 58 | 0 | 100% |
-| taobao | justoneapi | 22 | 22 | 0 | 0 | 100% |
+| taobao | justoneapi | 23 | 23 | 0 | 0 | 100% |
 
 ## 缺口状态
 

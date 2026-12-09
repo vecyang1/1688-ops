@@ -2,6 +2,12 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2026-12-10] - 2026-12-10
+
+### Absorbed
+- `docs/parity_registry.json`: Absorbed JustOneAPI Taobao `product-details-v12` (`/en/api/taobao-and-tmall/product-details-v12`) into `taobao detail` alongside `opencli-plugin-taobao/clis/taobao/detail.js` (`seller_id`, `shop_id`, `shop_url`, `prop_path`).
+- `tests/parity.test.js`: Added assertion for `/en/api/taobao-and-tmall/product-details-v12` mapping.
+
 ## [2026-12-07] - 2026-12-07
 
 ### Hardened
