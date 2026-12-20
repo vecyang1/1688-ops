@@ -109,9 +109,9 @@ export function readSystemStatus(db) {
   const taobaoAvailable = fs.existsSync(TAOBAO_SRC_DIR) && fs.existsSync(TAOBAO_DEST_DIR);
   let taobaoAdapters;
   if (taobaoAvailable) {
-    const tbFiles = fs
-      .readdirSync(TAOBAO_SRC_DIR)
-      .filter((f) => f.endsWith('.js') && !f.endsWith('.test.js'));
+    const allEntries = fs.readdirSync(TAOBAO_SRC_DIR);
+    const tbFiles = allEntries.filter((f) => /^[A-Za-z0-9_-]+\.js$/.test(f));
+    const tbDrafts = allEntries.filter((f) => f.endsWith('.todo.js'));
     const tbDetails = tbFiles.map((name) => {
       const srcHash = computeFileHash(path.join(TAOBAO_SRC_DIR, name));
       const destHash = computeFileHash(path.join(TAOBAO_DEST_DIR, name));
@@ -130,6 +130,7 @@ export function readSystemStatus(db) {
       total: tbDetails.length,
       synced: tbDetails.length - tbOutOfSync,
       outOfSyncCount: tbOutOfSync,
+      drafts: tbDrafts,
       details: tbDetails,
     };
   } else {
@@ -140,6 +141,7 @@ export function readSystemStatus(db) {
       total: 0,
       synced: 0,
       outOfSyncCount: 0,
+      drafts: [],
       details: [],
     };
   }

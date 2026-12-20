@@ -2,6 +2,14 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2026-12-21] - 2026-12-21
+
+### Absorbed
+- `docs/parity_registry.json` & `tests/parity.test.js`: Absorbed JustOneAPI Taobao `shop-product-list-v6` (`/en/api/taobao-and-tmall/shop-product-list-v6`) into `taobao shop` alongside `opencli-plugin-taobao/clis/taobao/shop.js` (`seller:<id>`, `comprehensive`/`favorites` sort, `biz30_sold`, `shop_id`, `seller_id`).
+
+### Hardened
+- `src/diagnose.js` & `tests/diagnose.test.js`: Filtered `taobaoAdapters` to deployable `/^[A-Za-z0-9_-]+\.js$/` adapters and surfaced `*.todo.js` drafts separately in `taobaoAdapters.drafts` so parity scaffolds do not falsely trip `outOfSyncCount` as runtime drift.
+
 ## [2026-12-13] - 2026-12-13
 
 ### Documentation

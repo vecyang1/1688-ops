@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-21",
   "sources": {
     "onebound_1688": "https://api.onebound.cn/1688/?test",
     "onebound_taobao": "https://api.onebound.cn/taobao/?test",
@@ -197,6 +197,7 @@
       "/en/api/taobao-and-tmall/shop-product-list-v3": { "local": "taobao shop" },
       "/en/api/taobao-and-tmall/shop-product-list-v4": { "local": "taobao shop" },
       "/en/api/taobao-and-tmall/shop-product-list-v5": { "local": "taobao shop" },
+      "/en/api/taobao-and-tmall/shop-product-list-v6": { "local": "taobao shop", "note": "Shop product list by sellerId/shopId with sort (comprehensive/sales/new/favorites) and exact biz30Sold monthly sales" },
       "/en/api/taobao-and-tmall/shop-detail-v1": { "local": "taobao shop" },
       "/en/api/taobao-and-tmall/product-search-v1": { "local": "taobao market" },
       "/en/api/taobao-and-tmall/product-search-v2": { "local": "taobao market" },

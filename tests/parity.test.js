@@ -21,6 +21,7 @@ describe('Upstream Parity & Gap Detection Engine', () => {
     assert.ok(reg.taobao.onebound.item_question_answer);
     assert.ok(reg.taobao.justoneapi['/en/api/taobao-and-tmall/product-questions-v1']);
     assert.ok(reg.taobao.justoneapi['/en/api/taobao-and-tmall/product-details-v12']);
+    assert.ok(reg.taobao.justoneapi['/en/api/taobao-and-tmall/shop-product-list-v6']);
   });
 
   test('parseJustOneApiLinks deduplicates and extracts endpoint slugs', () => {

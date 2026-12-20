@@ -79,6 +79,7 @@ describe('1688 Diagnostics & Observability Test Suite', () => {
       fs.mkdirSync(tbDest, { recursive: true });
       fs.writeFileSync(path.join(tbSrc, 'orders.js'), '// v2\n', 'utf-8');
       fs.writeFileSync(path.join(tbDest, 'orders.js'), '// v1\n', 'utf-8');
+      fs.writeFileSync(path.join(tbSrc, 'sample-gap.todo.js'), '// draft\n', 'utf-8');
       process.env.TAOBAO_ADAPTER_SRC = tbSrc;
       process.env.TAOBAO_ADAPTER_DEST = tbDest;
 
@@ -86,6 +87,7 @@ describe('1688 Diagnostics & Observability Test Suite', () => {
       assert.equal(status.taobaoAdapters.available, true);
       assert.equal(status.taobaoAdapters.total, 1);
       assert.equal(status.taobaoAdapters.outOfSyncCount, 1);
+      assert.deepEqual(status.taobaoAdapters.drafts, ['sample-gap.todo.js']);
       assert.equal(status.taobaoAdapters.details[0].inSync, false);
     } finally {
       if (prevSrc === undefined) delete process.env.TAOBAO_ADAPTER_SRC;
