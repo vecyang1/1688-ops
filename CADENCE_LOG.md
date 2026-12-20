@@ -33,3 +33,8 @@
 - **Metrics**: {"1688_onebound":"30/30(100%)","1688_justoneapi":"21/21(100%)","taobao_onebound":"49/49(100%)","taobao_justoneapi":"23/23(100%)","tests_1688_ops":"75/75","tests_taobao":"10/10","ci":"green"}
 - **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`docs/parity_registry.json`](docs/parity_registry.json), [`tests/parity.test.js`](tests/parity.test.js), [`reports/runs/2026-12-10.md`](reports/runs/2026-12-10.md), [`CHANGELOG.md`](CHANGELOG.md), [`../opencli-plugin-taobao/clis/taobao/detail.js`](../opencli-plugin-taobao/clis/taobao/detail.js), [`../opencli-plugin-taobao/tests/market_and_reviews.test.js`](../opencli-plugin-taobao/tests/market_and_reviews.test.js)
 
+## [2026-12-21 03:36:33] [AUTO_HEALED] - Ecommerce Wheel Parity & Auto-Absorption Sentinel (OneBound + JustOneAPI vs 1688/Taobao) (`CAD-20261113-ecommerce-wheel-parity-sentinel`)
+- **Summary**: PARITY_OK (100% 覆盖, 0 缺口); 吸收 JustOneAPI shop-product-list-v6 至 taobao shop (sellerId/comprehensive/favorites/biz30_sold), 清理残留 .todo.js, 加固 src/diagnose.js 排除 *.todo.js 草稿误报; 双仓同步 16/16 且测试与 CI 全绿 (75/75 + 36/36)
+- **Metrics**: {"1688_onebound":"36/36","1688_justoneapi":"21/21","taobao_onebound":"107/107","taobao_justoneapi":"22/22","1688_tests":"75/75","taobao_tests":"36/36"}
+- **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`docs/parity_registry.json`](docs/parity_registry.json), [`src/diagnose.js`](src/diagnose.js), [`tests/diagnose.test.js`](tests/diagnose.test.js), [`tests/parity.test.js`](tests/parity.test.js), [`reports/runs/2026-12-21.md`](reports/runs/2026-12-21.md)
+
