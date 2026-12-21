@@ -2,6 +2,11 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2026-12-22] - 2026-12-22
+
+### Documentation
+- Record 2026-12-21 parity absorption and diagnose hardening run log (`a29bb1d`)
+
 ## [2026-12-21] - 2026-12-21
 
 ### Absorbed
