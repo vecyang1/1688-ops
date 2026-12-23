@@ -2,6 +2,14 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2026-12-24] - 2026-12-24
+
+### Fixed & Hardened
+- `src/diagnose.js` & `tests/diagnose.test.js`: Added `sharedDeps` (`../_shared/site-auth.js`) health reporting, restored missing `_shared` non-test helpers inside `reconcileAdapters({ restartDaemon })`, isolated the `reconcileAdapters` unit test to `os.tmpdir()` so tests never overwrite `~/.opencli/clis/1688/` or restart the live daemon, and added an adversarial regression test for missing `_shared/site-auth.js`.
+- `scripts/install-adapters.sh`: Auto-restored missing `../_shared` non-test helpers from sibling source when syncing 1688 adapters and failed fast if `opencli list --site 1688` stderr reports `Failed to load module .*1688/auth\.js`.
+- Cross-repo sync: Absorbed OpenCLI `2.2.0` `1688/download.js` improvement (`page.getCookies({ url: 'https://detail.1688.com/' })`, removed redundant `formatCookieHeader` / `cookies:`) into `opencli-fork` so all four copies match SHA-256 `27c41c9010d0...`.
+- Documentation: Refreshed `docs/api_parity_matrix.md` (`PARITY_OK`) and recorded `reports/runs/2026-12-24.md`.
+
 ## [2026-12-22] - 2026-12-22
 
 ### Documentation

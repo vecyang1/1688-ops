@@ -100,6 +100,19 @@ export function readSystemStatus(db) {
   });
 
   const outOfSyncCount = adapterCheck.filter((a) => !a.inSync).length;
+  const srcSharedSiteAuthPath = path.resolve(SOURCE_ADAPTERS_DIR, '..', '_shared', 'site-auth.js');
+  const installedSharedSiteAuthPath = path.resolve(INSTALLED_ADAPTERS_DIR, '..', '_shared', 'site-auth.js');
+  const sharedSiteAuthExists = fs.existsSync(installedSharedSiteAuthPath);
+  const sharedAuthRequired = fs.existsSync(path.join(INSTALLED_ADAPTERS_DIR, 'auth.js'))
+    ? fs.readFileSync(path.join(INSTALLED_ADAPTERS_DIR, 'auth.js'), 'utf-8').includes('../_shared/site-auth.js')
+    : false;
+  const sharedDeps = {
+    siteAuthRequired: sharedAuthRequired,
+    siteAuthExists: sharedSiteAuthExists,
+    siteAuthHealthy: !sharedAuthRequired || sharedSiteAuthExists,
+    sourcePath: fs.existsSync(srcSharedSiteAuthPath) ? srcSharedSiteAuthPath : null,
+    installedPath: installedSharedSiteAuthPath,
+  };
 
   // 检查 Taobao 适配器同步状态 (若本地源码与运行区均存在)
   const {
@@ -172,6 +185,7 @@ export function readSystemStatus(db) {
       outOfSyncCount,
       details: adapterCheck,
     },
+    sharedDeps,
     taobaoAdapters,
   };
 }
@@ -243,7 +257,8 @@ export function testLiveParser(samples = {}) {
  * 3. 能调：调校与对齐适配器，从真实源头覆盖到 OpenCLI 运行区
  * @returns {object}
  */
-export function reconcileAdapters() {
+export function reconcileAdapters(options = {}) {
+  const { restartDaemon = true } = options;
   const {
     sourceAdaptersDir: SOURCE_ADAPTERS_DIR,
     installedAdaptersDir: INSTALLED_ADAPTERS_DIR,
@@ -266,18 +281,34 @@ export function reconcileAdapters() {
     copiedCount++;
   }
 
+  // 若运行态缺失 ../_shared/site-auth.js，从同级源码 _shared 补齐非测试模块，避免 auth.js 加载失败
+  let sharedCopiedCount = 0;
+  const srcSharedDir = path.resolve(SOURCE_ADAPTERS_DIR, '..', '_shared');
+  const destSharedDir = path.resolve(INSTALLED_ADAPTERS_DIR, '..', '_shared');
+  const destSiteAuth = path.join(destSharedDir, 'site-auth.js');
+  if (fs.existsSync(path.join(srcSharedDir, 'site-auth.js')) && !fs.existsSync(destSiteAuth)) {
+    fs.mkdirSync(destSharedDir, { recursive: true });
+    for (const f of fs.readdirSync(srcSharedDir).filter((name) => name.endsWith('.js') && !name.endsWith('.test.js'))) {
+      fs.copyFileSync(path.join(srcSharedDir, f), path.join(destSharedDir, f));
+      sharedCopiedCount++;
+    }
+  }
+
   // 重新检查 OpenCLI daemon
-  let daemonReceipt = null;
-  try {
-    execFileSync('opencli', ['daemon', 'restart'], { encoding: 'utf-8' });
-    daemonReceipt = 'Daemon restarted successfully';
-  } catch (err) {
-    daemonReceipt = `Daemon restart skipped: ${err.message}`;
+  let daemonReceipt = 'Daemon restart skipped by option';
+  if (restartDaemon) {
+    try {
+      execFileSync('opencli', ['daemon', 'restart'], { encoding: 'utf-8' });
+      daemonReceipt = 'Daemon restarted successfully';
+    } catch (err) {
+      daemonReceipt = `Daemon restart skipped: ${err.message}`;
+    }
   }
 
   return {
     action: 'reconcile',
     copiedCount,
+    sharedCopiedCount,
     source: SOURCE_ADAPTERS_DIR,
     destination: INSTALLED_ADAPTERS_DIR,
     daemonReceipt,

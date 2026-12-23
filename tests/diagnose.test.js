@@ -61,6 +61,8 @@ describe('1688 Diagnostics & Observability Test Suite', () => {
     assert.equal(status.adapters.total, EXPECTED_ADAPTERS.length);
     assert.equal(status.adapters.synced, EXPECTED_ADAPTERS.length);
     assert.equal(status.adapters.outOfSyncCount, 0);
+    assert.ok(status.sharedDeps);
+    assert.equal(status.sharedDeps.siteAuthHealthy, true);
     assert.ok(status.taobaoAdapters);
     if (status.taobaoAdapters.available) {
       assert.ok(status.taobaoAdapters.total >= 16);
@@ -114,9 +116,67 @@ describe('1688 Diagnostics & Observability Test Suite', () => {
     assert.equal(chairSales.output.sales_value, 14000);
   });
 
-  test('reconcileAdapters synchronizes without error', () => {
-    const res = reconcileAdapters();
-    assert.equal(res.action, 'reconcile');
-    assert.ok(res.copiedCount >= 10);
+  test('readSystemStatus surfaces missing shared site-auth dependency when auth.js imports it', () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shared-dep-test-'));
+    const savedSrc = process.env.HUB_1688_ADAPTER_SRC;
+    const savedDest = process.env.HUB_1688_ADAPTER_DEST;
+    try {
+      const srcDir = path.join(tmpRoot, 'src', '1688');
+      const destDir = path.join(tmpRoot, 'dest', '1688');
+      fs.mkdirSync(srcDir, { recursive: true });
+      fs.mkdirSync(destDir, { recursive: true });
+      const authCode = "import { registerSiteAuthCommands } from '../_shared/site-auth.js';\nregisterSiteAuthCommands({ site: '1688' });\n";
+      fs.writeFileSync(path.join(srcDir, 'auth.js'), authCode, 'utf-8');
+      fs.writeFileSync(path.join(destDir, 'auth.js'), authCode, 'utf-8');
+      process.env.HUB_1688_ADAPTER_SRC = srcDir;
+      process.env.HUB_1688_ADAPTER_DEST = destDir;
+
+      const status = readSystemStatus(initDatabase(':memory:'));
+      assert.equal(status.sharedDeps.siteAuthRequired, true);
+      assert.equal(status.sharedDeps.siteAuthExists, false);
+      assert.equal(status.sharedDeps.siteAuthHealthy, false);
+    } finally {
+      if (savedSrc === undefined) delete process.env.HUB_1688_ADAPTER_SRC;
+      else process.env.HUB_1688_ADAPTER_SRC = savedSrc;
+      if (savedDest === undefined) delete process.env.HUB_1688_ADAPTER_DEST;
+      else process.env.HUB_1688_ADAPTER_DEST = savedDest;
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  test('reconcileAdapters synchronizes isolated temp dirs and restores missing _shared helper', () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'reconcile-test-'));
+    const savedSrc = process.env.HUB_1688_ADAPTER_SRC;
+    const savedDest = process.env.HUB_1688_ADAPTER_DEST;
+    try {
+      const srcDir = path.join(tmpRoot, 'src', '1688');
+      const srcShared = path.join(tmpRoot, 'src', '_shared');
+      const destDir = path.join(tmpRoot, 'dest', '1688');
+      const destShared = path.join(tmpRoot, 'dest', '_shared');
+      fs.mkdirSync(srcDir, { recursive: true });
+      fs.mkdirSync(srcShared, { recursive: true });
+      fs.mkdirSync(destDir, { recursive: true });
+      fs.writeFileSync(path.join(srcDir, 'search.js'), '// search\n', 'utf-8');
+      fs.writeFileSync(path.join(srcDir, 'search.test.js'), '// test\n', 'utf-8');
+      fs.writeFileSync(path.join(srcShared, 'site-auth.js'), '// auth helper\n', 'utf-8');
+      fs.writeFileSync(path.join(srcShared, 'site-auth.test.js'), '// helper test\n', 'utf-8');
+      process.env.HUB_1688_ADAPTER_SRC = srcDir;
+      process.env.HUB_1688_ADAPTER_DEST = destDir;
+
+      const res = reconcileAdapters({ restartDaemon: false });
+      assert.equal(res.action, 'reconcile');
+      assert.equal(res.copiedCount, 1);
+      assert.equal(res.sharedCopiedCount, 1);
+      assert.equal(fs.existsSync(path.join(destDir, 'search.js')), true);
+      assert.equal(fs.existsSync(path.join(destDir, 'search.test.js')), false);
+      assert.equal(fs.existsSync(path.join(destShared, 'site-auth.js')), true);
+      assert.equal(fs.existsSync(path.join(destShared, 'site-auth.test.js')), false);
+    } finally {
+      if (savedSrc === undefined) delete process.env.HUB_1688_ADAPTER_SRC;
+      else process.env.HUB_1688_ADAPTER_SRC = savedSrc;
+      if (savedDest === undefined) delete process.env.HUB_1688_ADAPTER_DEST;
+      else process.env.HUB_1688_ADAPTER_DEST = savedDest;
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

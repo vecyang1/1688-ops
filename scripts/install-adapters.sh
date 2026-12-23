@@ -34,12 +34,30 @@ for f in "$SRC"/*.js; do
   fi
 done
 
+SHARED_SRC="$(dirname "$SRC")/_shared"
+SHARED_DEST="$(dirname "$DEST")/_shared"
+if [ -f "$SHARED_SRC/site-auth.js" ] && [ ! -f "$SHARED_DEST/site-auth.js" ]; then
+  mkdir -p "$SHARED_DEST"
+  for f in "$SHARED_SRC"/*.js; do
+    if [[ "$f" != *".test.js" ]]; then
+      cp -p "$f" "$SHARED_DEST"/
+    fi
+  done
+  echo "补齐共享依赖 -> $SHARED_DEST"
+fi
+
 echo "成功同步 $count 个适配器 -> $DEST"
 
 if command -v opencli >/dev/null 2>&1; then
   opencli daemon restart 2>/dev/null | grep -v '^⚠' | head -1 || true
-  if opencli list --site 1688 2>/dev/null | grep -q '1688 search'; then
-    echo "对账回执: opencli 1688 search 已成功加载并在运行态注册"
+  list_output="$(opencli list --site 1688 2>&1 || true)"
+  if echo "$list_output" | grep -q 'Failed to load module .*1688/auth\.js'; then
+    echo "错误: opencli 加载 1688/auth.js 失败:" >&2
+    echo "$list_output" | grep 'Failed to load module' >&2
+    exit 1
+  fi
+  if echo "$list_output" | grep -q '1688 search'; then
+    echo "对账回执: opencli 1688 search 与 auth.js 已成功加载并在运行态注册"
   else
     echo "警告: opencli 未能正确列出 1688 命令" >&2
     exit 1
