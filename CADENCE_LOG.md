@@ -38,3 +38,13 @@
 - **Metrics**: {"1688_onebound":"36/36","1688_justoneapi":"21/21","taobao_onebound":"107/107","taobao_justoneapi":"22/22","1688_tests":"75/75","taobao_tests":"36/36"}
 - **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`docs/parity_registry.json`](docs/parity_registry.json), [`src/diagnose.js`](src/diagnose.js), [`tests/diagnose.test.js`](tests/diagnose.test.js), [`tests/parity.test.js`](tests/parity.test.js), [`reports/runs/2026-12-21.md`](reports/runs/2026-12-21.md)
 
+## [2026-12-24 03:34:01] [AUTO_HEALED] - Ecommerce Wheel Parity & Auto-Absorption Sentinel (OneBound + JustOneAPI vs 1688/Taobao) (`CAD-20261113-ecommerce-wheel-parity-sentinel`)
+- **Summary**: PARITY_OK (100% 覆盖, 0 缺口); 吸收 OpenCLI 2.2.0 1688/download.js 改进至 opencli-fork (05bc282e), 恢复 ~/.opencli/clis/_shared 并加固 update-opencli-stable.sh 与 install-adapters.sh, 隔离 reconcileAdapters 单测并新增 sharedDeps 探测 (a0293b7, CI 绿灯)
+- **Metrics**: {"parity":"PARITY_OK","1688_tests":"76/76","taobao_tests":"36/36","ci_run_id":51420030350,"commit":"a0293b7"}
+- **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`reports/runs/2026-12-24.md`](reports/runs/2026-12-24.md), [`src/diagnose.js`](src/diagnose.js), [`tests/diagnose.test.js`](tests/diagnose.test.js), [`scripts/install-adapters.sh`](scripts/install-adapters.sh), [`CHANGELOG.md`](CHANGELOG.md)
+
+## [2026-12-28 03:27:45] [NO_CHANGE] - Ecommerce Wheel Parity & Auto-Absorption Sentinel (OneBound + JustOneAPI vs 1688/Taobao) (`CAD-20261113-ecommerce-wheel-parity-sentinel`)
+- **Summary**: PARITY_OK (100% 覆盖, 0 缺口); 1688/Taobao 适配器 16/16 字节同步, sharedDeps 健康, 双仓单测 (76/76 + 36/36) 与双端 CI 全绿 (51420030350 / 50670473489); OneBound 试用期已于 2026-11-15 到期且 4003 封禁, JustOneAPI 601
+- **Metrics**: {"parity":"PARITY_OK","1688_onebound":"36/36","1688_justoneapi":"21/21","taobao_onebound":"107/107","taobao_justoneapi":"22/22","1688_tests":"76/76","taobao_tests":"36/36","ci_1688_ops":51420030350,"ci_taobao":50670473489}
+- **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`reports/runs/2026-12-28.md`](reports/runs/2026-12-28.md)
+
