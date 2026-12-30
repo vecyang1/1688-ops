@@ -48,3 +48,8 @@
 - **Metrics**: {"parity":"PARITY_OK","1688_onebound":"36/36","1688_justoneapi":"21/21","taobao_onebound":"107/107","taobao_justoneapi":"22/22","1688_tests":"76/76","taobao_tests":"36/36","ci_1688_ops":51420030350,"ci_taobao":50670473489}
 - **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`reports/runs/2026-12-28.md`](reports/runs/2026-12-28.md)
 
+## [2026-12-31 03:27:45] [NO_CHANGE] - Ecommerce Wheel Parity & Auto-Absorption Sentinel (OneBound + JustOneAPI vs 1688/Taobao) (`CAD-20261113-ecommerce-wheel-parity-sentinel`)
+- **Summary**: PARITY_OK (100% 覆盖, 0 缺口); 1688/Taobao 适配器 16/16 字节同步, sharedDeps 健康, 双仓单测 (76/76 + 36/36) 与双端 CI 全绿 (51420030350 / 52161185531); OneBound 试用期已于 2026-11-15 到期且 4003 封禁, JustOneAPI 601
+- **Metrics**: {"parity":"PARITY_OK","1688_onebound":"36/36","1688_justoneapi":"21/21","taobao_onebound":"107/107","taobao_justoneapi":"22/22","1688_tests":"76/76","taobao_tests":"36/36","ci_1688_ops":51420030350,"ci_taobao":52161185531}
+- **Artifacts / Files**: [`docs/api_parity_matrix.md`](docs/api_parity_matrix.md), [`reports/runs/2026-12-31.md`](reports/runs/2026-12-31.md)
+
