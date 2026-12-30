@@ -2,6 +2,11 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2026-12-31] - 2026-12-31
+
+### Maintenance
+- Refresh api_parity_matrix.md and cadence log (2026-12-28) (`a376589`)
+
 ## [2026-12-24] - 2026-12-24
 
 ### Fixed & Hardened
