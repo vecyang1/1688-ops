@@ -2,6 +2,11 @@
 
 本项目遵循语义化版本控制与确定性对账演化规范。
 
+## [2027-01-01] - 2027-01-01
+
+### Maintenance
+- Refresh api_parity_matrix.md and cadence log (2026-12-31) (`fbcfd50`)
+
 ## [2026-12-31] - 2026-12-31
 
 ### Maintenance
